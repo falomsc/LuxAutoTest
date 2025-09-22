@@ -1,0 +1,8 @@
+pyvisa
+pyyaml
+uiautomator2
+uiautodev
+plotly
+dash
+pandas
+openpyxl

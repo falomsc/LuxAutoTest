@@ -1,0 +1,18 @@
+instrument:
+  resource: TCPIP::192.168.10.21::INSTR
+  timeout: 20000
+  sending_interval: 0.05
+
+test:
+  channel: 39
+  screenshots_folder: C:/screenshots
+
+bands:
+  - {name: 30MHz_1GHz,      start_hz: 30.0e+6,    stop_hz: 1.0e+9,    offset_db: 2,  rbw_hz: 100.0e+3, limit_dbm: -36}
+  - {name: 1GHz_12.75GHz,   start_hz: 1.0e+9,     stop_hz: 12.75e+9,  offset_db: 2,  rbw_hz: 1.0e+6,   limit_dbm: -30}
+  - {name: 3.4GHz_3.53GHz,  start_hz: 3.4e+9,     stop_hz: 3.53e+9,   offset_db: 2,  rbw_hz: 1.0e+6,   limit_dbm: -40}
+  - {name: 5.725GHz_5.85GHz,start_hz: 5.725e+9,   stop_hz: 5.85e+9,   offset_db: 2,  rbw_hz: 1.0e+6,   limit_dbm: -40}
+  - {name: 2.4GHz_2.4835GHz,start_hz: 2.4e+9,     stop_hz: 2.4835e+9, offset_db: 2,  rbw_hz: 1.0e+6,   limit_dbm: -33}
+
+exclude:
+  - [2.4e+9, 2.48e+9]

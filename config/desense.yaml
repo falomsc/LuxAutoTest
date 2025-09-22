@@ -1,0 +1,110 @@
+device_id: bdb12599
+input_resource_id: com.xiaomi.hm.health.bletool:id/term_entry
+send_resource_id: com.xiaomi.hm.health.bletool:id/term_entry_send
+more_description: 更多选项
+export_text: 导出操作日志
+remote_log_dir: /sdcard/hmbletool/
+local_log_dir: ./logs
+pos_scan_interval: 30
+log_interval: 60
+reboot_time: 60
+pos_cmd:
+  - hm:gnss+proc=open
+  - hm:gnss+proc=read_auto
+reboot_cmd: hm:sft+power=reboot
+gnss_mode: bds  # gps, bds, gal, gln
+cn_max_diff: 10
+log_formats: [json, xlsx, dashboard]  # json, xlsx, dashboard。可以同时导出多种格式 [json, xlsx, dashboard]
+
+testing_cases:
+  black_screen:
+    start_cmd: ""
+    end_cmd: ""
+    start_delay: 20
+    need_reboot: False
+    testing_time: 30
+    log_prefix: black_screen
+
+  white_screen:
+    start_cmd:
+      - hm:ht+cmd=ht,lcd,brightness,level:100
+      - hm:ht+cmd=ht,lcd,show,color:16777215
+    end_cmd: ""
+    start_delay: 0
+    need_reboot: False
+    testing_time: 30
+    log_prefix: white_screen
+
+  watch:
+    start_cmd: hm:ht+cmd=ht,ui,seconds,switch:on
+    end_cmd: hm:ht+cmd=ht,ui,seconds,switch:off
+    start_delay: 0
+    need_reboot: False
+    testing_time: 30
+    log_prefix: watch
+
+  screen_refresh:
+    start_cmd: hm:ht+cmd=ht,lcd,refresh,time:50
+    end_cmd: ""
+    start_delay: 0
+    need_reboot: True
+    testing_time: 30
+    log_prefix: screen_refresh
+
+#  motor:
+#    start_cmd: hm:ht+cmd=ht,motor,start
+#    end_cmd: hm:ht+cmd=ht,motor,stop
+#    start_delay: 0
+#    need_reboot: False
+#    testing_time: 30
+#    log_prefix: motor
+
+#  psram:
+#    start_cmd: hm:ht+cmd=ht,storage,start,type:psram
+#    end_cmd: hm:ht+cmd=ht,storage,stop,type:psram
+#    start_delay: 0
+#    need_reboot: True
+#    testing_time: 600
+#    log_prefix: psram
+
+  psram_mode4:
+    start_cmd: hm:ht+cmd=ht,storage,start,type:psram,mode:4
+    end_cmd: hm:ht+cmd=ht,storage,stop,type:psram,mode:4
+    start_delay: 0
+    need_reboot: True
+    testing_time: 600
+    log_prefix: psram_mode4
+
+  nand:
+    start_cmd: hm:ht+cmd=ht,storage,start,type:nand
+    end_cmd: hm:ht+cmd=ht,storage,stop,type:nand
+    start_delay: 0
+    need_reboot: False
+    testing_time: 180
+    log_prefix: nand
+
+  ppg:
+    start_cmd:
+      - hm:ht+cmd=ht,sensor,set,type:ppg,caloff:1,curr:200,dac:0
+      - hm:ht+cmd=ht,sensor,enable,type:ppg
+    end_cmd: hm:ht+cmd=ht,sensor,disable,type:ppg
+    start_delay: 0
+    need_reboot: False
+    testing_time: 30
+    log_prefix: ppg
+
+  audio:
+    start_cmd: hm:ht+cmd=ht,audio,start,name:/system/audio/Hwtest.mp3,vol:90
+    end_cmd: hm:ht+cmd=ht,audio,stop,name:/system/audio/Hwtest.mp3,vol:90
+    start_delay: 0
+    need_reboot: False
+    testing_time: 30
+    log_prefix: audio
+
+  mic:
+    start_cmd: hm:ht+cmd=ht,mic,start
+    end_cmd: hm:ht+cmd=ht,mic,stop
+    start_delay: 0
+    need_reboot: False
+    testing_time: 30
+    log_prefix: mic

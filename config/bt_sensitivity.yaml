@@ -1,0 +1,10 @@
+resource: TCPIP::192.168.10.10::inst0::INSTR
+burst_type: BR  # BR, EDR, LE
+phy: 1M  # 1M, 2M, LR
+loss: 1.5
+rx_channels: [0, 39, 78]
+tx_level: -50
+exp_power: 20
+packet_type: dh5  # BR: dh1, dh3, dh5; EDR: 2dh1, 2dh3, 2dh5, 3dh1, 3dh3, 3dh5.
+start_level: -90
+level_step: 0.5
